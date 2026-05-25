@@ -1,0 +1,108 @@
+table fact_orders
+	lineageTag: 6d974c77-1323-45ff-9465-f465989b2489
+	sourceLineageTag: [dbo].[fact_orders]
+
+	measure 'Total Revenue' = SUM(fact_orders[total_amount])
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: c12836cd-0335-473e-a5f1-c7cae7daf7cc
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Order Count' = COUNTROWS(fact_orders)
+		formatString: 0
+		lineageTag: f20db59c-7d32-4486-8b82-fa0fd539c61c
+
+		changedProperty = Name
+
+	measure 'Revenue LM' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(dim_date[Date], -1, MONTH)
+			)
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: e91ef3a8-a8d7-4900-9208-f29c51e10c2f
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 85eded26-7305-4e7d-8129-571ba1532fa5
+		sourceLineageTag: order_id
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1b072fbe-8ffc-4fad-91e7-140ed7a09e5a
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: abf65922-3920-40b5-b746-51226fe152b8
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: d1b49e0b-9450-4463-b318-58c22d470c4d
+		sourceLineageTag: order_date
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b7aaf2a4-80b7-47e2-a79c-d9559d88b0b8
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_amount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 5ad037cc-b460-4f8d-a9e0-40d30eda2cde
+		sourceLineageTag: total_amount
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition fact_orders = entity
+		mode: directLake
+		source
+			entityName: fact_orders
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

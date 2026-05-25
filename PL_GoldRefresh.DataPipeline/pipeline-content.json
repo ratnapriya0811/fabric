@@ -1,0 +1,42 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Script",
+        "typeProperties": {
+          "scripts": [
+            {
+              "text": {
+                "value": "TRUNCATE TABLE gold_monthly_summary;\n\nWITH GoldSummary AS (\n    SELECT\n        FORMAT(fo.order_date, 'yyyy-MM') AS year_month,\n        dc.region,\n        SUM(fo.total_amount) AS total_revenue,\n        COUNT(fo.order_id) AS total_orders,\n        AVG(fo.total_amount) AS avg_order_value\n    FROM fact_orders fo\n    JOIN dim_customer dc\n        ON fo.customer_id = dc.customer_id\n    GROUP BY\n        FORMAT(fo.order_date, 'yyyy-MM'),\n        dc.region\n)\n\nINSERT INTO gold_monthly_summary\nSELECT\n    year_month,\n    region,\n    total_revenue,\n    total_orders,\n    avg_order_value,\n    RANK() OVER (\n        PARTITION BY year_month\n        ORDER BY total_revenue DESC\n    ) AS revenue_rank_in_month\nFROM GoldSummary;",
+                "type": "Expression"
+              },
+              "type": "Query"
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        },
+        "linkedService": {
+          "name": "FabricTraining_DW",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "a76b87dc-c906-85fb-4c55-ccf50b58b3fc",
+              "endpoint": "a4zwalimsvzejetplcoa432jw4-vvbdjj376e6udpytevgjxis7jq.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Refresh_Gold_Summary",
+        "dependsOn": []
+      }
+    ]
+  }
+}

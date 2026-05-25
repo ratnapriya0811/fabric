@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Revenue by Region and Month"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aa77fe61-7b64-8e5e-45b6-a04db2dbeff2"
+  }
+}

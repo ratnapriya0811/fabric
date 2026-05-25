@@ -1,0 +1,29 @@
+table dim_date
+	lineageTag: 79b54e8a-d936-46ab-b9c2-a7615ee2a54c
+
+	column Date
+		formatString: General Date
+		lineageTag: 22977152-e111-4a17-b88a-a26ebeb65a32
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(dim_date[Date], "YYYY-MM")
+		lineageTag: 7f4d93f2-2fac-4081-968d-80453571d15f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = calculated
+		mode: import
+		source =
+				
+				CALENDAR(
+				    DATE(2024,1,1),
+				    DATE(2026,12,31)
+				)
+
+	annotation PBI_Id = 2f66489d378d4d5ca7ffc6047623f016
+

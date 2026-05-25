@@ -1,0 +1,21 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "e4aad74b-3781-4347-8fdf-02aab257d534",
+        "clusterUri": "https://trd-w11fvcn3yb3nfytx7j.z0.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "FabricTraining_Eventhouse"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "f995478c-c49b-42ec-9e91-be461d8dcbb9",
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\n// Use \"take\" to view a sample number of records in the table and check the data.\nYOUR_TABLE_HERE\n| take 100\n\n// See how many records are in the table.\nYOUR_TABLE_HERE\n| count\n\n// This query returns the number of ingestions per hour in the given table.\nYOUR_TABLE_HERE\n| summarize IngestionCount = count() by bin(ingestion_time(), 1h)\n\nraw_events\n| where ingestion_time() > ago(10m)\n| count",
+        "title": "",
+        "dataSourceId": "e4aad74b-3781-4347-8fdf-02aab257d534"
+      }
+    ]
+  }
+}

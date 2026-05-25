@@ -1,0 +1,7 @@
+role RegionManager
+	modelPermission: read
+
+	tablePermission dim_customer = [region] == """North"""
+
+	annotation PBI_Id = 7a7f209f597a494a929c2d01087747d8
+

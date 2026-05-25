@@ -1,0 +1,41 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "DF_CleanOrders",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "queriesMetadata": {
+    "orders_bronze": {
+      "queryId": "3e430973-1a3c-4900-9212-0822e391b35b",
+      "queryName": "orders_bronze",
+      "loadEnabled": false
+    },
+    "NavigationQuery": {
+      "queryId": "ecb97f1f-5e4f-40fa-915f-5155d5aabd53",
+      "queryName": "NavigationQuery",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "DefaultDestination": {
+      "queryId": "d73f67ef-7b57-4f50-ab14-e9d253bfc691",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "orders_bronze_DataDestination": {
+      "queryId": "13c4bf47-d0ae-4993-a82f-d2d21003cf84",
+      "queryName": "orders_bronze_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"27da44cf-9695-467f-ba2e-f8641fe78229\",\"DatasourceId\":\"da7e51f1-938e-49a7-b44d-afd31afe8ac1\"}"
+    }
+  ]
+}
