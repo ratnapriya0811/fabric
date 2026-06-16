@@ -1,0 +1,55 @@
+table dim_customer
+	lineageTag: cf983ce5-8eae-4dc8-a9bd-685d198b5408
+	sourceLineageTag: [dbo].[dim_customer]
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b5ecd318-4e5e-4e4c-b78a-0d8ba8d95a93
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: f14084fe-a102-4fa9-8739-9aeffdecddfc
+		sourceLineageTag: name
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 422cf83b-2323-4d0a-b8f5-25897fe3afdf
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 4c1b5f90-cef5-4219-a903-48b27964cc38
+		sourceLineageTag: signup_date
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

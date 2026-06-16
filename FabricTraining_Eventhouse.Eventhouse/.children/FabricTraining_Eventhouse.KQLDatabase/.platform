@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "FabricTraining_Eventhouse",
+    "description": "FabricTraining_Eventhouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b3f3f143-4016-a322-48f9-282ff81d9146"
+  }
+}

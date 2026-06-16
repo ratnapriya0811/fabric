@@ -1,0 +1,15 @@
+[
+  {
+    "name": "silver",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/silver",
+        "itemId": "66c9d947-e1a6-ae17-450d-87722e146c5d",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "Lakehouse"
+      }
+    }
+  }
+]
